@@ -2,29 +2,42 @@ import React from "react";
 import { useState } from "react";
 
 const Main = () => {
-  const [text, setText] = React.useState({
+  const [meme, setMeme] = React.useState({
     Toptext: "One does not simply",
     Bottomtext: "Walk into mordor",
     ImageURL: "http://i.imgflip.com/1bij.jpg",
   });
+
+  function handleChange(e) {
+    const { value } = e.currentTarget;
+    setMeme((prevMeme) => ({
+      ...prevMeme,
+      Toptext: value,
+    }));
+  }
   return (
     <main>
       <div className="form">
         <label>
-          {text.Toptext}
-          <input type="text" placeholder="One does not simply" name="topText" />
+          Top text
+          <input
+            type="text"
+            placeholder="One does not simply"
+            name="topText"
+            onChange={handleChange}
+          />
         </label>
 
         <label>
-          {text.Bottomtext}
+          Bottom Text
           <input type="text" placeholder="Walk into Mordor" name="bottomText" />
         </label>
         <button>Get a new meme image 🖼</button>
       </div>
       <div className="meme">
-        <img src={text.ImageURL} />
-        <span className="top">One does not simply</span>
-        <span className="bottom">Walk into Mordor</span>
+        <img src={meme.ImageURL} />
+        <span className="top">{meme.Toptext}</span>
+        <span className="bottom">{meme.Bottomtext}</span>
       </div>
     </main>
   );
