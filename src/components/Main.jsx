@@ -9,10 +9,10 @@ const Main = () => {
   });
 
   function handleChange(e) {
-    const { value } = e.currentTarget;
+    const { value, name } = e.currentTarget;
     setMeme((prevMeme) => ({
       ...prevMeme,
-      Toptext: value,
+      [name]: value,
     }));
   }
   return (
@@ -22,17 +22,24 @@ const Main = () => {
           Top text
           <input
             type="text"
-            placeholder="One does not simply"
-            name="topText"
+            placeholder={meme.Toptext}
+            name="Toptext"
             onChange={handleChange}
+            value={meme.Toptext}
           />
         </label>
 
         <label>
           Bottom Text
-          <input type="text" placeholder="Walk into Mordor" name="bottomText" />
+          <input
+            type="text"
+            placeholder={meme.Bottomtext}
+            name="Bottomtext"
+            onChange={handleChange}
+            value={meme.Bottomtext}
+          />
         </label>
-        <button>Get a new meme image 🖼</button>
+        <button>A message to the love of my life</button>
       </div>
       <div className="meme">
         <img src={meme.ImageURL} />
